@@ -313,14 +313,15 @@ function InvoiceThermalView({ invoice, settings, customer, t }) {
   )
 }
 
-export default function InvoicePrintModal({ invoice, open, onClose }) {
+export default function InvoicePrintModal({ invoice, open, onClose, customerFallback = null }) {
   const { t } = useLanguage()
   const { settings, customers } = useAppData()
   const [format, setFormat] = useState(settings.defaultPrintFormat || 'a4')
 
   if (!open || !invoice) return null
 
-  const customer = customers.find((c) => String(c.id) === String(invoice.customerId))
+  const customer =
+    customers.find((c) => String(c.id) === String(invoice.customerId)) || customerFallback
 
   const handlePrint = (selectedFormat) => {
     setFormat(selectedFormat)

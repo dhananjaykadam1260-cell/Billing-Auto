@@ -241,6 +241,7 @@ export function AppDataProvider({ children }) {
     paymentMethod: payload.paymentMethod || 'Cash',
     paidAmount: Number(payload.paidAmount) || 0,
     notes: (payload.notes || '').trim(),
+    ...(payload.clientRequestId ? { clientRequestId: payload.clientRequestId } : {}),
     items: (payload.items || []).map((it) => ({
       type: it.type,
       productId: it.type === 'product' && it.productId != null ? Number(it.productId) : null,
